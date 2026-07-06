@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>큰 원 찾기 게임</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" href="icon-192.png" />
+<meta name="theme-color" content="#111111" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. 참가자 정보 입력 화면 -->
+  <section id="screen-setup" class="screen">
+    <div class="card">
+      <h1>큰 원 찾기 게임</h1>
+      <p class="desc">참가자 정보를 입력한 뒤 시작하세요.<br/>과제는 <b>3분간</b> 진행됩니다.</p>
+      <label for="input-name">이름</label>
+      <input id="input-name" type="text" placeholder="예: 홍길동" autocomplete="off" />
+      <label for="input-id">회차번호</label>
+      <input id="input-id" type="text" placeholder="예: 1" autocomplete="off" inputmode="text" />
+      <button id="btn-start-game" class="btn-primary">시작</button>
+    </div>
+  </section>
+
+  <!-- 2. 게임 화면 -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-topbar">
+      <div class="time-left">남은 시간 <span id="time-left">3:00</span></div>
+    </div>
+    <div id="play-area"></div>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section id="screen-results" class="screen hidden">
+    <div class="card">
+      <h2>결과</h2>
+      <table class="result-table" id="result-table"></table>
+      <button id="btn-download-session" class="btn-primary">이번 참가자 상세 로그 다운로드 (CSV)</button>
+      <button id="btn-restart" class="btn-secondary">처음으로</button>
+    </div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
